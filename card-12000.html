@@ -35,15 +35,17 @@ footer{padding:20px 0!important;border-top:1px solid var(--line);color:var(--mut
 .metro{font:16px/1.6 Arial,sans-serif;color:var(--ink);margin:0 0 18px;max-width:none}
 @media(max-width:650px){.metro{font-size:15px;line-height:1.6;margin-bottom:16px}}
 
-/* Text-only channel buttons and a readable platform footnote. */
-.socials.contact-channels{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;margin-top:24px}
-.contact-channels .button{width:100%;min-height:54px;padding:15px 25px;font:17px/1.35 Georgia,serif;text-transform:uppercase;letter-spacing:.02em}
-.contact-channels .button:after{content:none}
-.instagram-contact{position:relative;display:flex;justify-content:center;align-items:stretch;border:1px solid #d4bdc0;border-radius:8px;background:linear-gradient(110deg,#e9d0c6,#d4c7cc);box-shadow:0 3px 6px #4632370b}
-.instagram-contact .button{width:auto;padding:15px 0 15px 30px;border:0;background:transparent;box-shadow:none}.instagram-contact .button:before{content:"";position:absolute;inset:0;border-radius:8px}
-.platform-reference{display:flex;align-items:center;justify-content:center;min-width:44px;font:20px/1 Georgia,serif;color:var(--ink);text-decoration:none;border:0;border-radius:0;position:relative;z-index:1;padding:0 25px 0 2px}
+/* Compact contact buttons: one quiet row on desktop and mobile. */
+.design-refresh .socials.contact-channels{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:8px;width:100%;margin-top:16px}
+.design-refresh .contact-channels>.button,.design-refresh .contact-channels .instagram-contact .button{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-height:36px;padding:8px 12px;font:12px/1.35 Arial,sans-serif;text-transform:none;letter-spacing:normal;color:var(--accent);background:transparent;border:1px solid var(--line);border-radius:6px;box-shadow:none;white-space:nowrap}
+.design-refresh .contact-channels .button:after{content:none}
+.design-refresh .instagram-contact{position:relative;display:inline-flex;flex:0 0 auto;align-items:stretch;min-height:36px;border:1px solid var(--line);border-radius:6px;background:transparent;box-shadow:none}
+.design-refresh .contact-channels .instagram-contact .button{min-height:34px;padding:7px 0 7px 12px;border:0}
+.design-refresh .instagram-contact .button:before{content:"";position:absolute;inset:0;border-radius:6px}
+.design-refresh .platform-reference{display:flex;align-items:center;justify-content:center;position:relative;z-index:1;min-width:24px;min-height:34px;padding:0 8px 0 2px;font:12px/1.35 Arial,sans-serif;color:var(--accent);text-decoration:none;border:0;border-radius:0}
 footer .platform-note{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0 0 12px;max-width:100ch;scroll-margin-top:100px}
-@media(max-width:650px){.socials.contact-channels{gap:10px;margin-top:20px}.contact-channels .button{min-height:52px;font-size:16px}.instagram-contact .button{padding-left:28px}footer .platform-note{scroll-margin-top:88px}}
+@media(max-width:650px){.design-refresh .socials.contact-channels{gap:7px;margin-top:16px}footer .platform-note{scroll-margin-top:88px}}
+@media(max-width:359px){.design-refresh .contact-channels>.button,.design-refresh .contact-channels .instagram-contact .button{font-size:11px}.design-refresh .contact-channels>.button{padding:8px 10px}.design-refresh .contact-channels .instagram-contact .button{padding-left:10px}}
 </style><style id="design-refresh">
 /* A focused refresh of the introduction and service selection. */
 body.design-refresh .hero{position:relative;background:radial-gradient(ellipse at 82% 66%,#eee5ef 0,transparent 58%);padding:38px 0 30px}
