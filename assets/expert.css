@@ -1,12 +1,12 @@
 
-.expert-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.expert-card{display:flex;flex-direction:column;border:1px solid #e4d7d9;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:#392f31;min-width:0}
-.expert-card picture{display:block;overflow:hidden;aspect-ratio:3/2}
+.expert-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
+.expert-card{grid-column:span 2;display:flex;flex-direction:column;border:1px solid #e4d7d9;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:#392f31;min-width:0}
+.expert-card:nth-child(n+4){grid-column:span 3}.expert-card picture{display:block;overflow:hidden;aspect-ratio:auto;height:120px}
 .expert-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
 .expert-card:hover img{transform:scale(1.025)}
-.expert-card-body{padding:25px;display:flex;flex:1;flex-direction:column}
-.expert-card h3{font:normal clamp(23px,2.2vw,33px)/1.18 Georgia,serif;margin:0 0 15px;overflow-wrap:anywhere}
-.expert-card p{font:16px/1.65 Arial,sans-serif;color:#716366;margin:0 0 20px}
+.expert-card-body{padding:18px;display:flex;flex:1;flex-direction:column}
+.expert-card h3{font:normal 23px/1.22 Georgia,serif;margin:0 0 15px;overflow-wrap:anywhere}
+.expert-card p{font:14px/1.6 Arial,sans-serif;color:#716366;margin:0 0 20px}
 .expert-card .expert-read{margin-top:auto;min-height:44px;display:flex;align-items:center;color:#79525b;font:15px Arial,sans-serif;gap:12px}
 .expert-card:focus-visible,.studio-controls button:focus-visible{outline:3px solid #8b6068;outline-offset:4px}
 #expert .section-head{align-items:end}
@@ -22,7 +22,8 @@
 .studio-controls output{font:14px Arial,sans-serif;min-width:50px;text-align:center;color:#716366}
 .studio-photo-source{font:12px/1.55 Arial,sans-serif;color:#716366;margin:9px 0 0}
 .studio-photo-source a{color:inherit;text-underline-offset:3px}
-@media(max-width:650px){.expert-grid{grid-template-columns:1fr;gap:20px}.expert-card-body{padding:20px}.expert-card h3{font-size:26px}.expert-card p{font-size:16px}.studio-slide figcaption{font-size:13px}}
+@media(min-width:651px) and (max-width:1100px){.expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expert-card,.expert-card:nth-child(n+4){grid-column:auto}}
+@media(max-width:650px){.expert-grid{grid-template-columns:1fr;gap:14px}.expert-card,.expert-card:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;align-items:start}.expert-card picture{height:96px;aspect-ratio:1/1;border-radius:10px}.expert-card-body{padding:0}.expert-card h3{font-size:21px;margin-bottom:10px}.expert-card p{font-size:14px;margin-bottom:8px}.expert-card .expert-read{font-size:14px}.studio-slide figcaption{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.expert-card img{transition:none}.expert-card:hover img{transform:none}}
 
 body.expert-page{margin:0;background:#fbf7f5;color:#392f31;font:18px/1.75 Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
@@ -37,13 +38,13 @@ body.expert-page{margin:0;background:#fbf7f5;color:#392f31;font:18px/1.75 Arial,
 .expert-page .expert-header nav{display:flex;gap:24px;align-items:center;font:14px Arial,sans-serif}
 .expert-page .expert-header nav a{min-height:44px;display:flex;align-items:center}
 .expert-page .eyebrow{font:12px/1.6 Arial,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#8b6068;margin:0 0 18px}
-.expert-page .expert-intro{padding:44px 0 28px}
+.expert-page .expert-masthead{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:center;padding:10px 0 28px}.expert-page .expert-intro{padding:28px 0 0}
 .expert-page .expert-back{display:inline-flex;align-items:center;min-height:44px;font-size:14px;margin-bottom:20px}
-.expert-page h1{font:normal clamp(36px,4.8vw,64px)/1.08 Georgia,serif;max-width:21ch;margin:0 0 24px;text-wrap:balance}
-.expert-page .expert-lead{font-size:20px;line-height:1.7;max-width:76ch;margin:0 0 20px}
+.expert-page h1{font:normal clamp(34px,3.2vw,48px)/1.12 Georgia,serif;max-width:26ch;margin:0 0 24px;text-wrap:balance}
+.expert-page .expert-lead{font-size:18px;line-height:1.7;max-width:76ch;margin:0 0 20px}
 .expert-page .expert-byline{font-size:14px;color:#716366;margin:0}
-.expert-page .expert-cover{margin:0 0 34px}
-.expert-page .expert-cover img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;border-radius:22px}
+.expert-page .expert-cover{margin:0;width:280px}
+.expert-page .expert-cover img{display:block;width:100%;height:175px;aspect-ratio:auto;object-fit:cover;border-radius:14px}
 .expert-page .expert-cover figcaption{font-size:12px;line-height:1.6;color:#716366;margin-top:10px}
 .expert-page .expert-layout{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:60px;align-items:start;padding-bottom:48px}
 .expert-page .expert-body{min-width:0;max-width:76ch}
@@ -69,5 +70,5 @@ body.expert-page{margin:0;background:#fbf7f5;color:#392f31;font:18px/1.75 Arial,
 .expert-page .expert-related a{font:26px/1.3 Georgia,serif;display:inline-block;max-width:32ch;min-height:44px}
 .expert-page .expert-footer{border-top:1px solid #e4d7d9;padding:22px 0;font-size:13px;color:#716366}
 .expert-page .expert-footer p{margin-bottom:8px}
-@media(max-width:850px){.expert-page .expert-layout{grid-template-columns:1fr;gap:28px}.expert-page .expert-toc{position:static;grid-row:1;border:1px solid #e4d7d9;border-radius:16px;padding:20px}.expert-page .expert-toc ol{margin-bottom:0}.expert-page .expert-toc li:last-child{margin-bottom:0}}
-@media(max-width:650px){body.expert-page{font-size:17px;line-height:1.75}.expert-page .expert-shell{width:calc(100% - 32px)}.expert-page .expert-header-inner{min-height:86px;gap:12px}.expert-page .expert-brand{font-size:21px}.expert-page .expert-brand small{font-size:9px}.expert-page .expert-header nav{gap:12px;font-size:12px}.expert-page .expert-header .expert-home-link{display:none}.expert-page .expert-intro{padding-top:20px}.expert-page h1{font-size:39px;max-width:none}.expert-page .expert-lead{font-size:18px}.expert-page .expert-cover img{aspect-ratio:3/2;border-radius:16px}.expert-page .expert-byline{font-size:13px}.expert-page h2{font-size:28px}.expert-page .expert-comparison{grid-template-columns:1fr}.expert-page .expert-body section{margin-bottom:30px}.expert-page .expert-layout{padding-bottom:28px}.expert-page .expert-cta{padding:20px}.expert-page .expert-actions{gap:10px}.expert-page .expert-button{width:100%;text-align:center}.expert-page .expert-related a{font-size:24px}}
+@media(max-width:850px){.expert-page .expert-masthead{grid-template-columns:minmax(0,1fr) 220px;gap:24px}.expert-page .expert-cover{width:220px}.expert-page .expert-cover img{height:145px}.expert-page .expert-layout{grid-template-columns:1fr;gap:28px}.expert-page .expert-toc{position:static;grid-row:1;border:1px solid #e4d7d9;border-radius:16px;padding:20px}.expert-page .expert-toc ol{margin-bottom:0}.expert-page .expert-toc li:last-child{margin-bottom:0}}
+@media(max-width:650px){body.expert-page{font-size:17px;line-height:1.75}.expert-page .expert-shell{width:calc(100% - 32px)}.expert-page .expert-header-inner{min-height:86px;gap:12px}.expert-page .expert-brand{font-size:21px}.expert-page .expert-brand small{font-size:9px}.expert-page .expert-header nav{gap:12px;font-size:12px}.expert-page .expert-header .expert-home-link{display:none}.expert-page .expert-intro{padding-top:20px}.expert-page .expert-masthead{display:block;padding-bottom:24px}.expert-page h1{font-size:34px;max-width:none}.expert-page .expert-lead{font-size:17px}.expert-page .expert-cover{width:100%}.expert-page .expert-cover img{height:140px;aspect-ratio:auto;border-radius:12px}.expert-page .expert-byline{font-size:13px}.expert-page h2{font-size:28px}.expert-page .expert-comparison{grid-template-columns:1fr}.expert-page .expert-body section{margin-bottom:30px}.expert-page .expert-layout{padding-bottom:28px}.expert-page .expert-cta{padding:20px}.expert-page .expert-actions{gap:10px}.expert-page .expert-button{width:100%;text-align:center}.expert-page .expert-related a{font-size:24px}}
