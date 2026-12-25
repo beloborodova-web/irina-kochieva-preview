@@ -1,14 +1,19 @@
 
-.expert-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px}
-.expert-card{grid-column:span 2;display:flex;flex-direction:column;border:1px solid #e4d7d9;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:#392f31;min-width:0}
-.expert-card:nth-child(n+4){grid-column:span 3}.expert-card picture{display:block;overflow:hidden;aspect-ratio:auto;height:120px}
-.expert-card img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .25s ease}
-.expert-card:hover img{transform:scale(1.025)}
+.expert-grid{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;overscroll-behavior-x:contain}
+.expert-grid::-webkit-scrollbar{display:none}
+.expert-card{flex:0 0 calc((100% - 60px)/4);scroll-snap-align:start;display:flex;flex-direction:column;border:1px solid #e4d7d9;border-radius:22px;overflow:hidden;background:#fff;text-decoration:none;color:#392f31;min-width:0;box-sizing:border-box}
+.expert-card picture{display:block;overflow:hidden;aspect-ratio:3/2;background:#f7f0ee;flex:none}
+.expert-card img{display:block;width:100%;height:100%;object-fit:contain}
 .expert-card-body{padding:18px;display:flex;flex:1;flex-direction:column}
-.expert-card h3{font:normal 23px/1.22 Georgia,serif;margin:0 0 15px;overflow-wrap:anywhere}
+.expert-card h3{font:normal 22px/1.25 Georgia,serif;margin:0 0 15px;overflow-wrap:anywhere}
 .expert-card p{font:14px/1.6 Arial,sans-serif;color:#716366;margin:0 0 20px}
 .expert-card .expert-read{margin-top:auto;min-height:44px;display:flex;align-items:center;color:#79525b;font:15px Arial,sans-serif;gap:12px}
-.expert-card:focus-visible,.studio-controls button:focus-visible{outline:3px solid #8b6068;outline-offset:4px}
+.expert-card:focus-visible{outline:3px solid #8b6068;outline-offset:-4px}
+.expert-controls button:focus-visible,.studio-controls button:focus-visible{outline:3px solid #8b6068;outline-offset:4px}
+.expert-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px;margin-top:20px}
+.expert-controls button{border:1px solid #cdb8bd;background:transparent;color:#79525b;border-radius:50%;width:44px;height:44px;font:24px Arial,sans-serif;cursor:pointer}
+.expert-controls button:disabled{opacity:.35;cursor:default}
+.expert-controls output{font:14px Arial,sans-serif;min-width:70px;text-align:center;color:#716366}
 #expert .section-head{align-items:end}
 #expert .section-head>p{max-width:45ch}
 .studio-gallery{min-width:0;width:100%;align-self:center}
@@ -22,9 +27,8 @@
 .studio-controls output{font:14px Arial,sans-serif;min-width:50px;text-align:center;color:#716366}
 .studio-photo-source{font:12px/1.55 Arial,sans-serif;color:#716366;margin:9px 0 0}
 .studio-photo-source a{color:inherit;text-underline-offset:3px}
-@media(min-width:651px) and (max-width:1100px){.expert-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.expert-card,.expert-card:nth-child(n+4){grid-column:auto}}
-@media(max-width:650px){.expert-grid{grid-template-columns:1fr;gap:14px}.expert-card,.expert-card:nth-child(n+4){grid-column:auto;display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:14px;align-items:start}.expert-card picture{height:96px;aspect-ratio:1/1;border-radius:10px}.expert-card-body{padding:0}.expert-card h3{font-size:21px;margin-bottom:10px}.expert-card p{font-size:14px;margin-bottom:8px}.expert-card .expert-read{font-size:14px}.studio-slide figcaption{font-size:13px}}
-@media(prefers-reduced-motion:reduce){.expert-card img{transition:none}.expert-card:hover img{transform:none}}
+@media(min-width:651px) and (max-width:1099px){.expert-card{flex-basis:calc((100% - 20px)/2)}}
+@media(max-width:650px){.expert-grid{gap:14px}.expert-card{flex-basis:88%}.expert-card h3{font-size:22px;margin-bottom:12px}.expert-card p{font-size:15px;margin-bottom:12px}.expert-card .expert-read{font-size:15px}.expert-controls{justify-content:center;margin-top:16px}.studio-slide figcaption{font-size:13px}}
 
 body.expert-page{margin:0;background:#fbf7f5;color:#392f31;font:18px/1.75 Arial,sans-serif;-webkit-text-size-adjust:100%;overflow-wrap:break-word}
 .expert-page *{box-sizing:border-box}
